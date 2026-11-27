@@ -176,7 +176,7 @@ dl{margin:8px 0 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;color:var
 </div>
 
 <div id="loading" hidden><div class="loading"><div class="spinner"></div><span id="loadMsg">Se încarcă…</span></div></div>
-<div id="errBox" hidden class="err-box"></div>
+<div id="errBox" hidden class="err-box"><span id="errMsg"></span><div id="errOrig" class="note" style="margin-top:5px;font-size:12px;opacity:.8"></div></div>
 
 <!-- Results -->
 <div id="R" hidden>
@@ -283,13 +283,16 @@ function fmtDate(s){
 }
 
 // ── API ──
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
 async function fetchAV(func,sym){
   const url=`${AV}?function=${func}&symbol=${encodeURIComponent(sym)}&apikey=${encodeURIComponent(apiKey)}`;
   const r=await fetch(url);
   if(!r.ok)throw Object.assign(new Error('HTTP'),{code:'HTTP',status:r.status});
   const d=await r.json();
-  if(d['Information'])throw Object.assign(new Error(d['Information']),{code:'RATELIMIT'});
-  if(d['Note'])throw Object.assign(new Error(d['Note']),{code:'RATELIMIT'});
+  // Note = per-minute speed limit; Information = daily limit exhausted
+  if(d['Note'])throw Object.assign(new Error(d['Note']),{code:'THROTTLE'});
+  if(d['Information'])throw Object.assign(new Error(d['Information']),{code:'DAYLIMIT'});
   if(d['Error Message'])throw Object.assign(new Error(d['Error Message']),{code:'NOTFOUND'});
   return d;
 }
@@ -602,6 +605,12 @@ async function analyze(){
   $('loading').hidden=false;
   manuals={};parsed=null;
 
+  function showErr(ro,orig){
+    $('errMsg').innerHTML=`<b>Eroare:</b> ${esc(ro)}`;
+    $('errOrig').textContent=orig?`Alpha Vantage: „${orig}"`:'';
+    $('errBox').hidden=false;
+  }
+
   try{
     let raw=loadCache(sym);
     if(raw){
@@ -610,9 +619,28 @@ async function analyze(){
       const funcs=['GLOBAL_QUOTE','OVERVIEW','INCOME_STATEMENT','CASH_FLOW','BALANCE_SHEET'];
       raw={};
       for(let i=0;i<funcs.length;i++){
-        $('loadMsg').textContent=`Se aduc datele (${i+1}/5): ${funcs[i]}…`;
-        raw[funcs[i]]=await fetchAV(funcs[i],sym);
+        if(i>0)await sleep(1500);
+        $('loadMsg').textContent=`Se aduc datele (${i+1}/5)…`;
+        try{
+          raw[funcs[i]]=await fetchAV(funcs[i],sym);
+        }catch(e){
+          if(e.code==='THROTTLE'){
+            $('loadMsg').textContent=`Limită de viteză — aștept 3 secunde… (${i+1}/5)`;
+            await sleep(3000);
+            raw[funcs[i]]=await fetchAV(funcs[i],sym); // rethrows if fails again
+          }else{
+            throw e;
+          }
+        }
+        // After GLOBAL_QUOTE: check if ticker exists
+        if(funcs[i]==='GLOBAL_QUOTE'){
+          const gq=raw['GLOBAL_QUOTE']?.['Global Quote']||{};
+          if(!gq['05. price']){
+            throw Object.assign(new Error(sym),{code:'NOTFOUND_TICKER'});
+          }
+        }
       }
+      // Don't save to cache — only save on success (after the loop)
       saveCache(sym,raw);
     }
     parsed=parseData(raw,sym);
@@ -623,14 +651,19 @@ async function analyze(){
     $('R').hidden=false;
   }catch(err){
     $('loading').hidden=true;
-    let msg='Eroare necunoscută.';
-    const code=err.code;
-    if(code==='RATELIMIT')msg='Ai atins limita zilnică de 25 de cereri gratuite. Încearcă mâine sau folosește altă cheie.';
-    else if(code==='NOTFOUND')msg=`Simbolul „${sym}" nu a fost găsit. Verifică dacă ai scris corect (ex: AAPL, TSLA, IBM).`;
-    else if(code==='HTTP')msg=`Eroare de rețea (HTTP ${err.status}). Verifică conexiunea la internet.`;
-    else if(err.message)msg=err.message;
-    $('errBox').innerHTML=`<b>Eroare:</b> ${esc(msg)}`;
-    $('errBox').hidden=false;
+    const code=err.code,orig=err.message||'';
+    if(code==='THROTTLE')
+      showErr('Prea multe cereri în scurt timp. Am încercat de două ori. Încearcă din nou peste un minut.',orig);
+    else if(code==='DAYLIMIT')
+      showErr('Ai atins limita zilnică de 25 de cereri gratuite. Încearcă mâine sau folosește altă cheie.',orig);
+    else if(code==='NOTFOUND_TICKER')
+      showErr(`Nu am găsit simbolul „${orig}". Verifică pe Google «${orig} stock».`,'');
+    else if(code==='NOTFOUND')
+      showErr(`Simbolul „${sym}" nu a fost găsit. Verifică dacă ai scris corect (ex: AAPL, TSLA, IBM).`,orig);
+    else if(code==='HTTP')
+      showErr(`Eroare de rețea (HTTP ${err.status}). Verifică conexiunea la internet.`,'');
+    else
+      showErr(orig||'Eroare necunoscută.','');
   }finally{
     $('analyze').disabled=false;
   }
