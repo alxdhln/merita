@@ -290,9 +290,13 @@ async function fetchAV(func,sym){
   const r=await fetch(url);
   if(!r.ok)throw Object.assign(new Error('HTTP'),{code:'HTTP',status:r.status});
   const d=await r.json();
-  // Note = per-minute speed limit; Information = daily limit exhausted
+  // Note = per-minute speed limit; Information = daily limit or premium-only endpoint
   if(d['Note'])throw Object.assign(new Error(d['Note']),{code:'THROTTLE'});
-  if(d['Information'])throw Object.assign(new Error(d['Information']),{code:'DAYLIMIT'});
+  if(d['Information']){
+    const m=d['Information'];
+    const code=m.toLowerCase().includes('premium endpoint')?'PREMIUM':'DAYLIMIT';
+    throw Object.assign(new Error(m),{code});
+  }
   if(d['Error Message'])throw Object.assign(new Error(d['Error Message']),{code:'NOTFOUND'});
   return d;
 }
@@ -628,6 +632,9 @@ async function analyze(){
             $('loadMsg').textContent=`Limită de viteză — aștept 3 secunde… (${i+1}/5)`;
             await sleep(3000);
             raw[funcs[i]]=await fetchAV(funcs[i],sym); // rethrows if fails again
+          }else if(e.code==='PREMIUM' && funcs[i]==='OVERVIEW'){
+            // OVERVIEW e premium pe cheia gratuită — continuăm fără el
+            raw['OVERVIEW']={};
           }else{
             throw e;
           }
@@ -656,6 +663,8 @@ async function analyze(){
       showErr('Prea multe cereri în scurt timp. Am încercat de două ori. Încearcă din nou peste un minut.',orig);
     else if(code==='DAYLIMIT')
       showErr('Ai atins limita zilnică de 25 de cereri gratuite. Încearcă mâine sau folosește altă cheie.',orig);
+    else if(code==='PREMIUM')
+      showErr('Cheia ta gratuită nu are acces la acest endpoint. Datele fundamentale (bilanț, cash flow) necesită un plan premium Alpha Vantage.',orig);
     else if(code==='NOTFOUND_TICKER')
       showErr(`Nu am găsit simbolul „${orig}". Verifică pe Google «${orig} stock».`,'');
     else if(code==='NOTFOUND')
