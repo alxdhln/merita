@@ -81,6 +81,9 @@ button:focus-visible{outline:3px solid #8ccf6a;outline-offset:1px}
 .mk.price{width:4px;background:var(--coral);height:36px;top:14px}
 @media(prefers-reduced-motion:no-preference){.zone,.mk{transition:left .3s,width .3s}}
 
+/* Warning box */
+.warn-box{background:light-dark(#fef3c7,#3a3010);border:1px solid light-dark(#d97706,#c08020);border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:12px;color:light-dark(#78350f,#fde68a)}
+
 /* Tables */
 .note{font-size:13px;color:var(--mut);margin:0}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -203,6 +206,8 @@ dl{margin:8px 0 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;color:var
 </table></div>
 <p class="note" style="margin-top:6px">Pragurile sunt orientative — marjele normale diferă mult între industrii.</p>
 
+<div id="dataWarn" hidden class="warn-box"></div>
+
 <div class="card" style="margin-top:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
 <h3>Din estimările firmei (8-K)</h3>
@@ -212,6 +217,7 @@ dl{margin:8px 0 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;color:var
 <div class="ov-grid">
 <label class="ov-label">EPS estimat anul viitor ($)<small>„Diluted EPS guidance" sau „Forward EPS" din 8-K / comunicat</small><input id="gEps" inputmode="decimal" placeholder="ex: 5.20"></label>
 <label class="ov-label">FCF estimat anul acesta (mil. $)<small>„Free cash flow guidance" din secțiunea Outlook / Financial targets</small><input id="gFcf" inputmode="decimal" placeholder="ex: 650"></label>
+<label class="ov-label">Acțiuni la final de perioadă (mil.)<small>din 8-K / 10-Q (dacă Alpha Vantage dă o valoare greșită)</small><input id="gShares" inputmode="decimal" placeholder="ex: 126.1"></label>
 </div>
 </div>
 
@@ -264,7 +270,7 @@ const CACHE_TTL=24*3600*1000;
 const GT_FIXED=0.025, MOS_FIXED=0.25;
 
 // ── State ──
-let apiKey=null, wacc=0.08, gRate=0.10, parsed=null, manuals={}, guidance={feps:'',fcf0:''};
+let apiKey=null, wacc=0.08, gRate=0.10, parsed=null, manuals={}, guidance={feps:'',fcf0:'',shares:''};
 
 // ── Storage ──
 function lsGet(k){try{return localStorage.getItem(k)}catch{return null}}
@@ -351,6 +357,13 @@ function parseData(raw,sym){
   const shares=pn(latestBSForShares['commonStockSharesOutstanding'])/1e6;
   const sharesSource=`commonStockSharesOutstanding, BALANCE_SHEET${latestBSForShares.fiscalDateEnding?' '+fmtQ(latestBSForShares.fiscalDateEnding):''}`;
 
+  // QoQ changes — used for data-quality warnings
+  const cashQ0=pn(bsQ[0]?.['cashAndCashEquivalentsAtCarryingValue'])/1e6;
+  const cashQ1=pn(bsQ[1]?.['cashAndCashEquivalentsAtCarryingValue'])/1e6;
+  const cashGrowthQoQ=isFinite(cashQ0)&&isFinite(cashQ1)&&cashQ1>0?(cashQ0-cashQ1)/cashQ1:NaN;
+  const sharesQ1=pn(bsQ[1]?.['commonStockSharesOutstanding'])/1e6;
+  const sharesChangeQoQ=isFinite(shares)&&isFinite(sharesQ1)&&sharesQ1>0?(shares-sharesQ1)/sharesQ1:NaN;
+
   // TTM = sum of last 4 quarters
   const rev=sumQ(incQ,'totalRevenue',4)/1e6;
   const prevRev=sumQ(incQ,'totalRevenue',4,4)/1e6;
@@ -385,6 +398,7 @@ function parseData(raw,sym){
   return{
     name:sym.toUpperCase(),sym:sym.toUpperCase(),
     price,priceDate,shares,sharesSource,
+    cashGrowthQoQ,sharesChangeQoQ,
     rev,revg,gp,op,ni,ebitda,
     ocf,capex,capexOk,fcfCalc,
     cash,debt,equity,feps,
@@ -422,11 +436,20 @@ function eff(){
       if(isFinite(v))d[k]=v;
     }
   });
-  // 2. 8-K guidance: feps (only if not already set by detail override)
-  if(!(manuals['feps']!==undefined&&manuals['feps']!=='')&&guidance.feps!==''){
-    const v=parseFloat(String(guidance.feps).replace(',','.'));
-    if(isFinite(v))d.feps=v;
-  }
+  // 2. 8-K guidance (lower priority than detail overrides)
+  const applyG=(k,val,src)=>{
+    if(manuals[k]===undefined||manuals[k]===''){
+      if(val!==''){
+        const v=parseFloat(String(val).replace(',','.'));
+        if(isFinite(v)){
+          d[k]=v;
+          if(k==='shares')d.sharesSource=src;
+        }
+      }
+    }
+  };
+  applyG('feps',   guidance.feps,   '');
+  applyG('shares', guidance.shares, '8-K / 10-Q (manual)');
   // 3. FCF0: detail override > 8-K guidance > calculated from API
   const capexOk=isFinite(d.capex);
   const fcfAct=isFinite(d.ocf)?d.ocf-(capexOk?d.capex:0):NaN;
@@ -486,6 +509,15 @@ function renderResults(){
   const q=sc.length?sc.reduce((a,r)=>a+PTS[r.s],0)/(sc.length*2):NaN;
 
   $('secLink').href=`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(d.sym)}&type=8-K`;
+
+  // Data-quality warnings
+  const dw=$('dataWarn');
+  const warns=[];
+  if(isFinite(d.cashGrowthQoQ)&&d.cashGrowthQoQ>0.5)
+    warns.push(`Cash-ul a crescut cu ${pc(d.cashGrowthQoQ,0)} față de trimestrul anterior — posibilă tranzacție mare.`);
+  if(isFinite(d.sharesChangeQoQ)&&Math.abs(d.sharesChangeQoQ)>0.02)
+    warns.push('Posibilă emisiune de acțiuni sau tranzacție mare – verifică numărul de acțiuni în ultimul 8-K.');
+  if(warns.length){dw.textContent=warns.join(' ');dw.hidden=false}else{dw.hidden=true}
 
   const V=$('verdict');
   const setV=(c,t,why)=>{V.className='verdict v-'+c;$('vVerdict').textContent=t;$('vwhy').innerHTML=why};
@@ -627,8 +659,8 @@ async function analyze(){
   $('R').hidden=true;
   $('errBox').hidden=true;
   $('loading').hidden=false;
-  manuals={};parsed=null;guidance={feps:'',fcf0:''};
-  $('gEps').value='';$('gFcf').value='';
+  manuals={};parsed=null;guidance={feps:'',fcf0:'',shares:''};
+  $('gEps').value='';$('gFcf').value='';$('gShares').value='';
 
   function showErr(ro,orig){
     $('errMsg').innerHTML=`<b>Eroare:</b> ${esc(ro)}`;
@@ -728,6 +760,7 @@ document.querySelectorAll('#growthBtns .btn-opt').forEach(b=>{
 
 $('gEps').addEventListener('input',e=>{guidance.feps=e.target.value;if(parsed)renderResults()});
 $('gFcf').addEventListener('input',e=>{guidance.fcf0=e.target.value;if(parsed)renderResults()});
+$('gShares').addEventListener('input',e=>{guidance.shares=e.target.value;if(parsed)renderResults()});
 
 $('analyze').addEventListener('click',analyze);
 $('ticker').addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
