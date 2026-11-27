@@ -330,14 +330,12 @@ function sumQ(reps,field,n=4,off=0){
 // ── Parse Alpha Vantage response ──
 function parseData(raw,sym){
   const quote=raw['GLOBAL_QUOTE']?.['Global Quote']||{};
-  const ov=raw['OVERVIEW']||{};
   const incQ=raw['INCOME_STATEMENT']?.quarterlyReports||[];
   const cfQ=raw['CASH_FLOW']?.quarterlyReports||[];
   const bsQ=raw['BALANCE_SHEET']?.quarterlyReports||[];
 
   const price=pn(quote['05. price']);
-  let shares=pn(ov['SharesOutstanding'])/1e6;
-  if(!isFinite(shares))shares=pn(bsQ[0]?.['commonStockSharesOutstanding'])/1e6;
+  const shares=pn(bsQ[0]?.['commonStockSharesOutstanding'])/1e6;
 
   // TTM = sum of last 4 quarters
   const rev=sumQ(incQ,'totalRevenue',4)/1e6;
@@ -348,8 +346,7 @@ function parseData(raw,sym){
   const gp=sumQ(incQ,'grossProfit',4)/1e6;
   const op=sumQ(incQ,'operatingIncome',4)/1e6;
   const ni=sumQ(incQ,'netIncome',4)/1e6;
-  const ebitdaQ=sumQ(incQ,'ebitda',4)/1e6;
-  const ebitda=isFinite(ebitdaQ)?ebitdaQ:pn(ov['EBITDA'])/1e6;
+  const ebitda=sumQ(incQ,'ebitda',4)/1e6;
 
   const ocf=sumQ(cfQ,'operatingCashflow',4)/1e6;
   // capitalExpenditures is positive in AV (outflow value)
@@ -362,10 +359,7 @@ function parseData(raw,sym){
   const debt=pn(latestBS['shortLongTermDebtTotal'])/1e6;
   const equity=pn(latestBS['totalShareholderEquity'])/1e6;
 
-  // Forward EPS derived from ForwardPE
-  const forwardPE=pn(ov['ForwardPE']);
-  const feps=isFinite(forwardPE)&&isFinite(price)&&forwardPE>0?
-    Math.round(price/forwardPE*100)/100:NaN;
+  const feps=NaN; // ForwardPE era din OVERVIEW (endpoint premium, eliminat)
 
   // Period labels
   const q0=incQ[0]?.fiscalDateEnding||'';
@@ -375,7 +369,7 @@ function parseData(raw,sym){
   const priceDate=quote['07. latest trading day']?fmtDate(quote['07. latest trading day']):'';
 
   return{
-    name:ov['Name']||sym.toUpperCase(),sym:sym.toUpperCase(),
+    name:sym.toUpperCase(),sym:sym.toUpperCase(),
     price,priceDate,shares,
     rev,revg,gp,op,ni,ebitda,
     ocf,capex,capexOk,fcfCalc,
@@ -620,7 +614,7 @@ async function analyze(){
     if(raw){
       $('loadMsg').textContent='Date din cache (mai puțin de 24 ore)…';
     }else{
-      const funcs=['GLOBAL_QUOTE','OVERVIEW','INCOME_STATEMENT','CASH_FLOW','BALANCE_SHEET'];
+      const funcs=['GLOBAL_QUOTE','INCOME_STATEMENT','CASH_FLOW','BALANCE_SHEET'];
       raw={};
       for(let i=0;i<funcs.length;i++){
         if(i>0)await sleep(1500);
@@ -632,9 +626,6 @@ async function analyze(){
             $('loadMsg').textContent=`Limită de viteză — aștept 3 secunde… (${i+1}/5)`;
             await sleep(3000);
             raw[funcs[i]]=await fetchAV(funcs[i],sym); // rethrows if fails again
-          }else if(e.code==='PREMIUM' && funcs[i]==='OVERVIEW'){
-            // OVERVIEW e premium pe cheia gratuită — continuăm fără el
-            raw['OVERVIEW']={};
           }else{
             throw e;
           }
