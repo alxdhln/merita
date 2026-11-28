@@ -5,124 +5,178 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merită acțiunea?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1412);--ink:light-dark(#0f1f1b,#e8f0ec);--mut:light-dark(#53645f,#9fb2ab);--line:light-dark(#dbe4e0,#24332f);--card:light-dark(#f4f8f6,#13201c);--gr:#00463c;--lime:#e6f5c8;--ok:light-dark(#1f7a4d,#7fd8a4);--mid:light-dark(#9a6b00,#f0c75a);--bad:light-dark(#c2412b,#ff8a75);--coral:#ff6f59}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);
+--sf:light-dark(#f5f6f7,#1a1d21);
+--ink:light-dark(#1b2026,#e5e8eb);
+--mut:light-dark(#67727c,#98a2ac);
+--line:light-dark(#dfe3e7,#2c3137);
+--acc:light-dark(#1f3d5c,#9dbbd9);
+--accbg:light-dark(#1f3d5c,#2a4560);
+--ok:light-dark(#2d6a4a,#86c6a0);--okbg:light-dark(#e7f1eb,#1b2a22);
+--mid:light-dark(#82600f,#dcb764);--midbg:light-dark(#f5eedc,#2c2616);
+--bad:light-dark(#9c3b2d,#e39a8b);--badbg:light-dark(#f6e5e2,#321f1c);
+--na:light-dark(#67727c,#98a2ac);--nabg:light-dark(#eef0f2,#22262a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px;margin-bottom:10px}h3{font-size:16px;margin:0}
-.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
-.top{background:light-dark(var(--gr),#04241f);color:#fff}
-.top p{color:#cfe5dc;max-width:60ch;margin:8px 0 0;font-size:15px}
-.wrap{max-width:720px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,4.5vw,36px)}
+h2{font-size:21px}
+h3{font-size:17px}
+.ex{display:block;font-size:13px;line-height:1.45;color:var(--mut);font-weight:400;margin:2px 0 0}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(4vw,16px)}
 
-/* Setup screen */
-.setup-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.setup-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;max-width:460px;width:100%}
-.setup-card h1{margin-bottom:8px}
-.setup-card .sub{color:var(--mut);margin:0 0 24px;font-size:15px}
-.setup-card label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
-.setup-card input{width:100%;font:16px Inter,sans-serif;padding:10px 14px;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:12px}
-.setup-card input:focus{outline:3px solid #8ccf6a;outline-offset:1px;border-color:transparent}
-.setup-card .api-note{font-size:13px;color:var(--mut);margin-top:14px;line-height:1.6}
-.setup-card .api-note a{color:var(--ok)}
+/* Header */
+.top{border-bottom:1px solid var(--line);padding-block:clamp(22px,4vw,40px);background:var(--sf)}
+.top .kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.top p{color:var(--mut);max-width:62ch;margin:8px 0 0}
 
-/* Main app */
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:focus-visible{outline:3px solid #8ccf6a;outline-offset:1px}
-.btn-pri{background:var(--gr);color:#fff;border-color:var(--gr);font-size:16px;min-height:48px;padding:0 24px}
-.input-row{display:flex;gap:8px;margin-bottom:16px}
-.input-row input{flex:1;font:600 16px "Inter Tight",sans-serif;padding:10px 14px;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);letter-spacing:.05em;text-transform:uppercase}
-.input-row input::placeholder{font-weight:400;text-transform:none;letter-spacing:0}
-.input-row input:focus{outline:3px solid #8ccf6a;outline-offset:1px;border-color:transparent}
+/* Setup */
+.setup-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--sf)}
+.setup-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,5vw,32px);max-width:460px;width:100%}
+.setup-card .sub{color:var(--mut);margin:8px 0 22px}
+.field-l{display:block;font-weight:600;font-size:14px}
+.setup-card input{width:100%;font:15px Inter,sans-serif;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin:8px 0 12px}
+.api-note{font-size:13px;color:var(--mut);margin:14px 0 0}
+.api-note a{color:var(--acc)}
 
-/* Button groups */
-.btn-group{margin-bottom:14px}
-.btn-group-label{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}
-.btn-opts{display:flex;gap:7px;flex-wrap:wrap}
-.btn-opt{background:var(--card);border:2px solid var(--line);border-radius:9px;padding:9px 16px;min-height:44px;cursor:pointer;font:600 14px Inter,sans-serif;color:var(--ink);line-height:1.2;text-align:left}
+/* Controls */
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn-pri{background:var(--accbg);color:#fff;border-color:var(--accbg);min-height:46px;padding:0 22px}
+.btn-pri:disabled{opacity:.6;cursor:default}
+.key-link{background:none;border:none;color:var(--mut);font-size:13px;text-decoration:underline;min-height:auto;padding:0;margin:20px 0 16px;display:block}
+.ctl{margin-bottom:18px}
+.ctl-h{margin-bottom:8px}
+.input-row{display:flex;gap:8px;flex-wrap:wrap}
+.input-row input{flex:1 1 200px;font:600 15px Inter,sans-serif;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
+.input-row input::placeholder{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut)}
+.btn-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.btn-opt{border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:48px;text-align:left;line-height:1.25;font-size:14px}
 .btn-opt small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
-.btn-opt.sel{background:var(--gr);color:#fff;border-color:var(--gr)}
-.btn-opt.sel small{color:#cfe5dc}
-.btn-opt:hover:not(.sel){border-color:#8ccf6a}
-.key-link{background:none;border:none;color:var(--mut);font-size:13px;text-decoration:underline;min-height:auto;padding:0;cursor:pointer;margin-bottom:16px;display:block}
+.btn-opt.sel{background:var(--accbg);border-color:var(--accbg);color:#fff}
+.btn-opt.sel small{color:#d6e2ee}
+.btn-opt:hover:not(.sel){border-color:var(--mut)}
 
-/* Loading */
-.loading{display:flex;align-items:center;gap:10px;padding:16px 0;color:var(--mut)}
-.spinner{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--gr);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+/* Status */
+.loading{display:flex;align-items:center;gap:10px;padding:14px 0;color:var(--mut)}
+.spinner{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
 @keyframes spin{to{transform:rotate(360deg)}}
+.err-box{background:var(--badbg);border-left:3px solid var(--bad);border-radius:4px;padding:12px 14px;color:var(--ink);margin-bottom:16px}
 
-/* Error */
-.err-box{background:light-dark(#fde0da,#3d1f1a);border:1px solid var(--bad);border-radius:12px;padding:14px 16px;color:var(--bad);margin-bottom:16px;font-size:15px}
+/* Sections */
+.sec{margin-top:32px}
+.sec-h{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.tag{display:inline-block;font:600 12px/1.4 Inter,sans-serif;padding:2px 8px;border-radius:4px;white-space:nowrap;letter-spacing:.02em}
+.t-ok{color:var(--ok);background:var(--okbg)}.t-mid{color:var(--mid);background:var(--midbg)}.t-bad{color:var(--bad);background:var(--badbg)}.t-na,.t-inf{color:var(--na);background:var(--nabg)}
+.ok{color:var(--ok)}.mid{color:var(--mid)}.bad{color:var(--bad)}.inf,.na{color:var(--na)}
 
-/* Verdict */
-.verdict{border-radius:14px;padding:18px 20px;color:#0f1f1b;margin-bottom:14px}
-.verdict .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
-.verdict h2{font-size:clamp(26px,3.6vw,38px);margin:3px 0 8px}
-.v-A{background:#c9ef8f}.v-B{background:var(--lime)}.v-C{background:#f6e3a1}.v-D{background:#ffc9bf}.v-E{background:#e4e4e4}
-.verdict ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+/* Summary card */
+.sum{border:1px solid var(--line);border-top:4px solid var(--na);border-radius:8px;padding:clamp(16px,4vw,24px);margin-top:8px}
+.sum.s-ok{border-top-color:var(--ok)}.sum.s-mid{border-top-color:var(--mid)}.sum.s-bad{border-top-color:var(--bad)}
+.sum-top{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sum-top .d{font-weight:400;letter-spacing:0;text-transform:none}
+.vh{font-size:clamp(26px,5.5vw,34px);margin:8px 0 2px}
+.vh.ok{color:var(--ok)}.vh.mid{color:var(--mid)}.vh.bad{color:var(--bad)}.vh.na{color:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px 24px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.kv dt{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.kv dd{margin:0}
+.kv .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.kv .big small{font-size:14px;font-weight:500;color:var(--mut)}
+.implied{margin-top:18px;background:var(--sf);border-radius:6px;padding:12px 14px}
+.implied p{margin:0;font-weight:500}
 
-/* Numbers */
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
-.nums div{border-top:2px solid var(--ink);padding-top:6px}
-.nums b{display:block;font:700 clamp(18px,2.5vw,24px) "Inter Tight",sans-serif;white-space:nowrap}
-.nums .lbl{font-size:12px;color:var(--mut)}
-.nums .per{font-size:11px;color:var(--mut);display:block;margin-top:1px}
+/* Scenarios */
+.sc{padding:12px 0;border-bottom:1px solid var(--line)}
+.sc:last-of-type{border-bottom:0}
+.sc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sc-h b{font-weight:600}
+.sc-v{text-align:right;white-space:nowrap}
+.sc-v b{font-variant-numeric:tabular-nums;font-size:17px}
+.bar{position:relative;height:10px;border-radius:2px;background:var(--sf);margin-top:8px;border:1px solid var(--line)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px 0 0 2px;background:var(--acc);opacity:.75}
+.bar .fill.base{opacity:1}
+.bar .pm{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.legend{display:flex;align-items:center;gap:8px;margin-top:10px}
+.legend i{display:inline-block;width:2px;height:14px;background:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.bar .fill,.bar .pm{transition:width .3s,left .3s}}
 
-/* Scale */
-.scale{position:relative;height:64px;margin:18px 0 24px}
-.rail{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:4px;background:var(--line)}
-.zone{position:absolute;top:28px;height:8px;border-radius:4px;background:#8ccf6a}
-.mk{position:absolute;top:18px;width:2px;height:28px;background:var(--ink);transform:translateX(-1px)}
-.mk i{position:absolute;font-style:normal;font-size:11px;white-space:nowrap;transform:translateX(-50%);left:1px}
-.mk.up i{top:-18px}.mk.dn i{top:30px}
-.mk.price{width:4px;background:var(--coral);height:36px;top:14px}
-@media(prefers-reduced-motion:no-preference){.zone,.mk{transition:left .3s,width .3s}}
+/* Indicator groups */
+.grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.grp{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.grp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mets{list-style:none;margin:0;padding:0}
+.mets li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mets li:last-child{border-bottom:0;padding-bottom:0}
+.mets .mv{text-align:right;white-space:nowrap}
+.mets .mv b{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.mets .mv small{font-size:12px;font-weight:600}
+.mets .empty{color:var(--mut);font-size:13px}
 
-/* Warning box */
-.warn-box{background:light-dark(#fef3c7,#3a3010);border:1px solid light-dark(#d97706,#c08020);border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:12px;color:light-dark(#78350f,#fde68a)}
+/* Observations */
+.obs{list-style:none;margin:0;padding:0}
+.obs li{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin-bottom:8px}
 
-/* Tables */
-.note{font-size:13px;color:var(--mut);margin:0}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal}
-.ind td:nth-child(2){white-space:nowrap}
-.st{font-weight:600}.ok{color:var(--ok)}.mid{color:var(--mid)}.bad{color:var(--bad)}.inf{color:var(--mut)}
-.scroll{overflow-x:auto}
+/* 8-K card */
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--sf)}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px 12px}
+.card-h a{font-size:13px;color:var(--acc)}
+
+/* Inputs grid */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-top:12px}
+.ov-label{display:flex;flex-direction:column;font-size:13px;font-weight:500}
+.ov-label .ex{font-size:12px;flex:1}
+.ov-label input{width:100%;font:14px Inter,sans-serif;padding:6px 9px;min-height:38px;margin-top:5px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 
 /* Details */
-details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
-details details{margin-top:12px}
-summary{font-weight:600;cursor:pointer;min-height:28px;font-size:16px;list-style:none;display:flex;align-items:center;gap:6px}
-summary::before{content:"▶";font-size:11px;transition:transform .2s}
-details[open]>summary::before{transform:rotate(90deg)}
-.sep{margin-top:20px;margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:24px}
+details details{margin-top:16px}
+summary{font-weight:600;cursor:pointer;min-height:28px;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .2s}
+details[open]>summary::before{transform:rotate(45deg)}
+.sub-h{margin:24px 0 2px;font-size:16px}
+.note{font-size:13px;color:var(--mut);margin:0}
+.meter{height:8px;border-radius:2px;background:var(--sf);border:1px solid var(--line);overflow:hidden;margin:6px 0}
+.meter div{height:100%;background:var(--acc)}
 
-/* Sensitivity */
+/* Tables */
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.st{font-weight:600}
+.scroll{overflow-x:auto;margin-top:8px}
 .sens td{font-variant-numeric:tabular-nums}
-.c-ok{background:light-dark(#d9f3c4,#1d3a22)}.c-mid{background:light-dark(#f8ecc4,#3a3218)}.c-bad{background:light-dark(#fde0da,#3d1f1a)}
+.c-ok{background:var(--okbg)}.c-mid{background:var(--midbg)}.c-bad{background:var(--badbg)}
 .sens .cur{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
-.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:5px 0}
-.meter div{height:100%;background:var(--coral)}
+.gl{margin:8px 0 0}.gl dt{font-weight:600;margin-top:10px}.gl dd{margin:2px 0 0;color:var(--mut);font-size:14px}
 
-/* Override grid */
-.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:12px}
-.ov-label{display:block;font-size:13px;font-weight:500;color:var(--ink)}
-.ov-label small{display:block;color:var(--mut);font-size:11px;line-height:1.3;margin-top:1px}
-.ov-label input{width:100%;font:14px Inter,sans-serif;padding:6px 9px;min-height:38px;margin-top:4px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);text-align:right}
-.ov-label input:focus{outline:2px solid #8ccf6a;outline-offset:1px}
+/* Footer */
+.foot{margin-top:36px;padding-block:18px 28px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 
 /* Mobile pill */
 .pill{display:none}
-@media(max-width:900px){.pill{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:5;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:12px;background:var(--gr);color:#fff;font-weight:600;font-size:14px;box-shadow:0 6px 20px #0004}body{padding-bottom:72px}}
+@media(max-width:900px){
+  .pill:not([hidden]){display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:8px;background:var(--accbg);color:#fff;font-size:14px;font-weight:600;box-shadow:0 4px 14px #0003}
+  .pill span:last-child{font-weight:400;opacity:.9}
+  body.has-pill{padding-bottom:72px}
+}
 
-/* Stack table on small screens */
-@media(max-width:600px){table{font-size:13px}.nums{grid-template-columns:1fr 1fr}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-
-dl{margin:8px 0 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;color:var(--mut)}
+/* Stacked tables on small screens */
+@media(max-width:600px){
+  table{font-size:13px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}
+  .stack td:empty{display:none}
+  .btn-opt{padding:8px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -132,13 +186,13 @@ dl{margin:8px 0 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;color:var
 <div id="S">
 <div class="setup-screen"><div class="setup-card">
 <h1>Merită acțiunea?</h1>
-<p class="sub">Introduci simbolul de bursă, pagina aduce cifrele automat și calculează dacă acțiunea merită cumpărată.</p>
-<label for="keyIn">Cheia ta Alpha Vantage</label>
-<input type="password" id="keyIn" placeholder="Lipești cheia aici" autocomplete="off" spellcheck="false">
-<button class="btn-pri" id="keySave" style="width:100%">Salvează și continuă</button>
+<p class="sub">Evaluare prin actualizarea fluxurilor de numerar (DCF) pe baza simbolului bursier. Datele financiare sunt preluate automat de la Alpha Vantage.</p>
+<label class="field-l" for="keyIn">Cheie API Alpha Vantage<span class="ex">Codul de acces necesar pentru preluarea datelor financiare.</span></label>
+<input type="password" id="keyIn" placeholder="Cheie API" autocomplete="off" spellcheck="false">
+<button class="btn-pri" id="keySave" style="width:100%">Continuare</button>
 <p class="api-note">
-  Obții o cheie gratuită (25 cereri/zi) la <a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener noreferrer">alphavantage.co/support/#api-key</a>.<br>
-  Cheia rămâne doar în browserul tău — nu ajunge în cod, în server sau în repo.
+  O cheie gratuită (25 de cereri pe zi) se obține la <a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener noreferrer">alphavantage.co/support/#api-key</a>.<br>
+  Cheia este stocată exclusiv în browser și este transmisă doar către Alpha Vantage.
 </p>
 </div></div>
 </div>
@@ -146,119 +200,147 @@ dl{margin:8px 0 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;color:var
 <!-- ── Main app ─────────────────────────────────────────────────────── -->
 <div id="A" hidden>
 
-<header class="band top"><div class="wrap">
+<header class="top"><div class="wrap">
+<div class="kick">Analiză de evaluare</div>
 <h1>Merită acțiunea?</h1>
-<p>Introduci simbolul de bursă, datele vin automat de la Alpha Vantage și calculatorul DCF îți arată dacă prețul e rezonabil.</p>
+<p>Evaluare prin actualizarea fluxurilor de numerar (DCF), cu date financiare preluate automat de la Alpha Vantage.</p>
 </div></header>
 
-<div class="band"><div class="wrap">
+<main class="wrap">
 
-<button class="key-link" id="keyChange">Schimbă cheia API</button>
+<button class="key-link" id="keyChange">Schimbare cheie API</button>
 
+<div class="ctl">
+<div class="ctl-h"><label class="field-l" for="ticker">Simbol bursier<span class="ex">Codul sub care acțiunea este listată la bursă.</span></label></div>
 <div class="input-row">
-<input id="ticker" placeholder="Simbolul acțiunii (ex: AAPL, IBM, TSLA)" maxlength="20" spellcheck="false" autocomplete="off">
-<button class="btn-pri" id="analyze">Analizează</button>
+<input id="ticker" placeholder="ex.: AAPL, IBM, TSLA" maxlength="20" spellcheck="false" autocomplete="off">
+<button class="btn-pri" id="analyze">Analiză</button>
+</div>
 </div>
 
-<div class="btn-group">
-<div class="btn-group-label">Risc firmă — WACC</div>
+<div class="ctl">
+<div class="ctl-h"><div class="field-l">Rata de actualizare (WACC)<span class="ex">Randamentul minim cerut pentru riscul companiei. O rată mai mare reduce valoarea prezentă a fluxurilor viitoare.</span></div></div>
 <div class="btn-opts" id="waccBtns">
-<button class="btn-opt sel" data-v="0.08">Stabilă<small>WACC 8%</small></button>
-<button class="btn-opt" data-v="0.10">Medie<small>WACC 10%</small></button>
-<button class="btn-opt" data-v="0.12">Riscantă<small>WACC 12%</small></button>
+<button class="btn-opt sel" data-v="0.08">Risc scăzut<small>8%</small></button>
+<button class="btn-opt" data-v="0.10">Risc mediu<small>10%</small></button>
+<button class="btn-opt" data-v="0.12">Risc ridicat<small>12%</small></button>
 </div>
 </div>
 
-<div class="btn-group">
-<div class="btn-group-label">Creștere FCF în primii 5 ani</div>
+<div class="ctl">
+<div class="ctl-h"><div class="field-l">Creșterea free cash flow, anii 1–5<span class="ex">Ritmul anual presupus de creștere a numerarului disponibil după investiții.</span></div></div>
 <div class="btn-opts" id="growthBtns">
-<button class="btn-opt" data-v="0.05">Încet<small>5% / an</small></button>
-<button class="btn-opt sel" data-v="0.10">Moderat<small>10% / an</small></button>
-<button class="btn-opt" data-v="0.18">Rapid<small>18% / an</small></button>
+<button class="btn-opt" data-v="0.05">Scăzută<small>5% pe an</small></button>
+<button class="btn-opt sel" data-v="0.10">Moderată<small>10% pe an</small></button>
+<button class="btn-opt" data-v="0.18">Ridicată<small>18% pe an</small></button>
 </div>
 </div>
 
-<div id="loading" hidden><div class="loading"><div class="spinner"></div><span id="loadMsg">Se încarcă…</span></div></div>
-<div id="errBox" hidden class="err-box"><span id="errMsg"></span><div id="errOrig" class="note" style="margin-top:5px;font-size:12px;opacity:.8"></div></div>
+<div id="loading" hidden><div class="loading"><div class="spinner"></div><span id="loadMsg">Se încarcă datele…</span></div></div>
+<div id="errBox" hidden class="err-box"><span id="errMsg"></span><span id="errOrig" class="ex"></span></div>
 
 <!-- Results -->
 <div id="R" hidden>
 
-<div id="verdict" class="verdict v-E">
-<div class="lbl" id="vTicker">–</div>
-<h2 id="vVerdict">–</h2>
-<div id="vwhy"></div>
+<!-- 1. Summary -->
+<section class="sum" id="sum" aria-live="polite">
+<div class="sum-top"><span id="vTicker">–</span><span class="d" id="vDate"></span></div>
+<h2 class="vh" id="vVerdict">–</h2>
+<span class="ex" id="vWhy"></span>
+<div id="sumBody">
+<dl class="kv">
+<div><dt>Valoare justă estimată</dt><dd class="big" id="kFv">–</dd><dd class="ex">Valoarea pe acțiune rezultată din actualizarea fluxurilor de numerar viitoare.</dd></div>
+<div><dt>Preț curent</dt><dd class="big" id="kPr">–</dd><dd class="ex" id="kPrEx">Diferența procentuală față de valoarea justă estimată.</dd></div>
+<div><dt>Prag de cumpărare</dt><dd class="big" id="kBuy">–</dd><dd class="ex">Valoarea justă redusă cu o marjă de siguranță de 25%.</dd></div>
+<div><dt>Incertitudine</dt><dd class="big" id="kUnc">–</dd><dd class="ex" id="kUncEx">Determinată de ponderea valorii terminale în valoarea totală.</dd></div>
+</dl>
+<div class="implied">
+<p id="impl">–</p>
+<span class="ex" id="implEx">Rata de creștere pentru care valoarea justă egalează prețul curent, la rata de actualizare selectată (reverse DCF).</span>
 </div>
-
-<div class="nums">
-<div><b id="nVal">–</b><span class="lbl">Valoare / acțiune</span><span class="per" id="nValPer"></span></div>
-<div><b id="nBuy">–</b><span class="lbl">Cumpără sub</span><span class="per">(marjă 25%)</span></div>
-<div><b id="nUp">–</b><span class="lbl">Potențial față de preț</span><span class="per" id="nUpPer"></span></div>
 </div>
+</section>
 
-<div class="scale" id="scale"><div class="rail"></div></div>
-<p class="note" id="prud" style="margin-bottom:12px"></p>
+<!-- 3. Scenarios -->
+<section class="sec" id="scenSec">
+<div class="sec-h"><h2>Scenarii de evaluare</h2><span class="ex">Valoarea justă pentru trei ipoteze de creștere a free cash flow: cu 40% sub, egală cu și cu 40% peste ipoteza selectată.</span></div>
+<div id="scen"></div>
+<div class="legend ex"><i></i><span id="scenLeg">Linia verticală marchează prețul curent.</span></div>
+</section>
 
-<h2>Indicatorii firmei</h2>
-<div class="scroll"><table class="ind stack">
-<thead><tr><th>Indicator</th><th>Valoare</th><th>Stare</th><th>Ce înseamnă</th></tr></thead>
-<tbody id="indT"></tbody>
-</table></div>
-<p class="note" style="margin-top:6px">Pragurile sunt orientative — marjele normale diferă mult între industrii.</p>
+<!-- 2. Indicator groups -->
+<section class="sec">
+<div class="sec-h"><h2>Indicatori fundamentali</h2><span class="ex">Calificativul fiecărui grup reflectă cel mai slab indicator din grup. Pragurile sunt orientative; nivelurile uzuale diferă între industrii.</span></div>
+<div class="grps" id="grps"></div>
+</section>
 
-<div id="dataWarn" hidden class="warn-box"></div>
+<!-- 4. Observations -->
+<section class="sec" id="obsSec">
+<div class="sec-h"><h2>Observații</h2><span class="ex">Aspecte ale datelor sau ipotezelor care pot influența estimarea.</span></div>
+<ul class="obs" id="obs"></ul>
+</section>
 
-<div class="card" style="margin-top:14px">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-<h3>Din estimările firmei (8-K)</h3>
-<a id="secLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--ok)">Verifică în filing-uri (8-K, 10-Q) →</a>
+<!-- 8-K guidance -->
+<section class="sec">
+<div class="card">
+<div class="card-h">
+<div><h3>Estimări din comunicatul de rezultate (8-K)</h3><span class="ex">Valori din secțiunea <em>Outlook</em> sau <em>Guidance</em> a ultimului comunicat trimestrial. Câmpurile sunt opționale; evaluarea se recalculează imediat.</span></div>
+<a id="secLink" href="#" target="_blank" rel="noopener noreferrer">Rapoarte SEC EDGAR (8-K, 10-Q)</a>
 </div>
-<p class="note" style="margin-bottom:10px">Secțiunea <em>Outlook</em> sau <em>Guidance</em> din ultimul comunicat trimestrial de rezultate. Câmpurile sunt opționale și recalculează imediat.</p>
 <div class="ov-grid">
-<label class="ov-label">EPS estimat anul viitor ($)<small>„Diluted EPS guidance" sau „Forward EPS" din 8-K / comunicat</small><input id="gEps" inputmode="decimal" placeholder="ex: 5.20"></label>
-<label class="ov-label">FCF estimat anul acesta (mil. $)<small>„Free cash flow guidance" din secțiunea Outlook / Financial targets</small><input id="gFcf" inputmode="decimal" placeholder="ex: 650"></label>
-<label class="ov-label">Acțiuni la final de perioadă (mil.)<small>din 8-K / 10-Q (dacă Alpha Vantage dă o valoare greșită)</small><input id="gShares" inputmode="decimal" placeholder="ex: 126.1"></label>
+<label class="ov-label">EPS estimat, anul următor ($)<span class="ex">Profitul pe acțiune estimat de companie („diluted EPS guidance”).</span><input id="gEps" inputmode="decimal" placeholder="ex.: 5,20"></label>
+<label class="ov-label">FCF estimat, anul curent (mil. $)<span class="ex">Free cash flow estimat de companie („free cash flow guidance”).</span><input id="gFcf" inputmode="decimal" placeholder="ex.: 650"></label>
+<label class="ov-label">Acțiuni în circulație (mil.)<span class="ex">Număr la final de perioadă din 8-K / 10-Q, dacă valoarea preluată automat este incorectă.</span><input id="gShares" inputmode="decimal" placeholder="ex.: 126,1"></label>
 </div>
 </div>
+</section>
 
 <details id="det">
 <summary>Vezi detalii</summary>
 
-<div id="tvbox" style="margin-top:14px"></div>
-<div id="flags"></div>
+<h3 class="sub-h">Tabelul complet al indicatorilor</h3>
+<span class="ex">Toți indicatorii calculați, cu pragul de referință și perioada datelor.</span>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Indicator</th><th>Valoare</th><th>Calificativ</th><th>Referință</th><th>Perioadă</th></tr></thead>
+<tbody id="indT"></tbody>
+</table></div>
 
-<h3 class="sep">Calculul pas cu pas (mil. $)</h3>
-<div class="scroll" style="margin-top:8px"><table id="dcfT"></table></div>
-<p class="note" id="dcfN" style="margin-top:6px"></p>
+<h3 class="sub-h">Ponderea valorii terminale</h3>
+<span class="ex">Partea din valoarea firmei care provine din perioada de după anul 5. Sub 65%: incertitudine scăzută; 65–80%: medie; peste 80%: ridicată.</span>
+<div id="tvbox" style="margin-top:8px"></div>
 
-<h3 class="sep">Sensibilitate: valoarea pe acțiune ($)</h3>
-<p class="note">Rânduri: creștere termen lung. Coloane: WACC. Verde = sub „cumpără sub". Galben = sub valoare. Roșu = peste valoare. Chenar = ipotezele tale.</p>
-<div class="scroll" style="margin-top:8px"><table class="sens" id="sensT"></table></div>
+<h3 class="sub-h">Calculul pas cu pas (mil. $)</h3>
+<span class="ex">Fluxurile de numerar estimate, factorii de actualizare și valoarea lor prezentă.</span>
+<div class="scroll"><table id="dcfT"></table></div>
+<p class="note" id="dcfN" style="margin-top:8px"></p>
 
-<h3 class="sep">Ce presupune piața la prețul de azi</h3>
-<p id="revdcf" style="margin-top:6px;font-size:15px"></p>
+<h3 class="sub-h">Sensibilitate: valoarea justă pe acțiune ($)</h3>
+<span class="ex">Rânduri: creșterea pe termen lung. Coloane: WACC. Verde: prețul este sub pragul de cumpărare. Galben: prețul este sub valoarea justă. Roșu: prețul depășește valoarea justă. Chenar: ipotezele selectate.</span>
+<div class="scroll"><table class="sens" id="sensT"></table></div>
 
-<h3 class="sep">Ajustare manuală</h3>
-<p class="note">Cifrele sunt aduse automat. Le poți modifica dacă vrei să testezi scenarii diferite.</p>
+<h3 class="sub-h">Ajustare manuală</h3>
+<span class="ex">Valorile sunt preluate automat și pot fi modificate pentru testarea altor ipoteze.</span>
 <div class="ov-grid" id="ovGrid"></div>
 
-<details style="margin-top:16px"><summary>Ce înseamnă termenii</summary><dl>
-<dt>FCF (Free Cash Flow)</dt><dd>Banii care rămân după ce firma își plătește activitatea și investițiile. Din ei se plătesc dividende, datorii sau răscumpărări.</dd>
-<dt>WACC</dt><dd>Randamentul minim pe care îl ceri ca să-ți asumi riscul. Cu cât e mai mare, cu atât banii viitori valorează mai puțin azi.</dd>
-<dt>Valoare terminală (Gordon)</dt><dd>Valoarea anilor de după anul 5: FCF₆ / (WACC − creștere pe termen lung). Creștere pe termen lung e fixată la 2,5%.</dd>
-<dt>Marjă de siguranță</dt><dd>Un discount de 25% față de valoarea calculată, ca să te protejezi când ipotezele se dovedesc prea optimiste.</dd>
-<dt>P/E</dt><dd>Prețul împărțit la profitul pe acțiune: câți ani de profit plătești azi.</dd>
-<dt>PEG</dt><dd>P/E / creșterea anuală aleasă. Sub 1 înseamnă ieftin raportat la creștere.</dd>
-<dt>Datorie netă / EBITDA</dt><dd>În câți ani de profit operațional ar putea firma să-și plătească datoriile.</dd>
+<details><summary>Glosar</summary><dl class="gl">
+<dt>Free cash flow (FCF)</dt><dd>Numerarul rămas după plata activității curente și a investițiilor. Poate fi folosit pentru dividende, reducerea datoriilor sau răscumpărarea de acțiuni.</dd>
+<dt>WACC (costul mediu ponderat al capitalului)</dt><dd>Randamentul minim cerut de investitori pentru riscul asumat. O valoare mai mare reduce valoarea prezentă a fluxurilor viitoare.</dd>
+<dt>Valoare justă</dt><dd>Valoarea pe acțiune obținută prin însumarea fluxurilor de numerar viitoare, aduse la valoarea de azi, minus datoria netă.</dd>
+<dt>Valoare terminală (modelul Gordon)</dt><dd>Valoarea fluxurilor de după anul 5: FCF₆ ÷ (WACC − creșterea pe termen lung). Creșterea pe termen lung este fixată la 2,5%.</dd>
+<dt>Marjă de siguranță</dt><dd>Discount de 25% față de valoarea justă, aplicat pentru a acoperi riscul unor ipoteze prea optimiste.</dd>
+<dt>Reverse DCF</dt><dd>Calculul invers: rata de creștere a FCF pentru care valoarea justă este egală cu prețul curent.</dd>
+<dt>P/E</dt><dd>Prețul acțiunii împărțit la profitul pe acțiune: numărul de ani de profit plătiți la prețul actual.</dd>
+<dt>PEG</dt><dd>P/E împărțit la creșterea anuală presupusă. O valoare sub 1 indică un preț redus raportat la creștere.</dd>
+<dt>Datorie netă / EBITDA</dt><dd>Numărul de ani de profit operațional necesari pentru achitarea datoriei nete.</dd>
 </dl></details>
-
-<p class="note" style="margin-top:16px">Instrument educativ. Rezultatul depinde de datele aduse și de ipotezele alese. Nu e recomandare de investiții.</p>
 </details><!-- det -->
 
 </div><!-- #R -->
-</div></div><!-- .wrap .band -->
 
-<div class="pill" id="pill"><span id="pV">–</span><span id="pN"></span></div>
+<footer class="foot">Instrument educativ. Nu constituie recomandare de investiții.</footer>
+</main>
+
+<div class="pill" id="pill" hidden><span id="pV">–</span><span id="pN"></span></div>
 </div><!-- #A -->
 
 <script>
@@ -287,17 +369,17 @@ const usd=v=>isFinite(v)?nf(2).format(v)+' $':'–';
 const mil=v=>isFinite(v)?nf(0).format(v):'–';
 const pc=(v,d=1)=>isFinite(v)?nf(d).format(v*100)+'%':'–';
 const xf=(v,d=1)=>isFinite(v)?nf(d).format(v)+'x':'–';
+const spc=(v,d=0)=>isFinite(v)?(v>0?'+':v<0?'−':'')+pc(Math.abs(v),d):'–';
+const MO=['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sep.','oct.','nov.','dec.'];
 function fmtQ(s){
   if(!s||s==='None')return'';
   const[y,m]=s.split('-');
-  const mo=['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sep.','oct.','nov.','dec.'];
-  return`${mo[parseInt(m,10)-1]||''} ${y}`;
+  return`${MO[parseInt(m,10)-1]||''} ${y}`;
 }
 function fmtDate(s){
   if(!s||s==='None')return'';
   const[y,m,d]=s.split('-');
-  const mo=['ian.','feb.','mar.','apr.','mai','iun.','iul.','aug.','sep.','oct.','nov.','dec.'];
-  return`${parseInt(d,10)} ${mo[parseInt(m,10)-1]||''} ${y}`;
+  return`${parseInt(d,10)} ${MO[parseInt(m,10)-1]||''} ${y}`;
 }
 
 // ── API ──
@@ -402,7 +484,7 @@ function parseData(raw,sym){
     rev,revg,gp,op,ni,ebitda,
     ocf,capex,capexOk,fcfCalc,
     cash,debt,equity,feps,
-    ttmLabel,bsDate,priceDate
+    ttmLabel,bsDate
   };
 }
 
@@ -449,7 +531,7 @@ function eff(){
     }
   };
   applyG('feps',   guidance.feps,   '');
-  applyG('shares', guidance.shares, '8-K / 10-Q (manual)');
+  applyG('shares', guidance.shares, '8-K / 10-Q, introdus manual');
   // 3. FCF0: detail override > 8-K guidance > calculated from API
   const capexOk=isFinite(d.capex);
   const fcfAct=isFinite(d.ocf)?d.ocf-(capexOk?d.capex:0):NaN;
@@ -466,151 +548,173 @@ function eff(){
   return d;
 }
 
-// ── Render ──
-const SW={ok:'Bine',mid:'Atenție',bad:'Slab',inf:'Info'};
-const PTS={ok:2,mid:1,bad:0};
+// ── Presentation helpers ──
+const ST={ok:'Puternic',mid:'Moderat',bad:'Slab',inf:'Informativ',na:'Date insuficiente'};
 const band=(v,good,ok)=>good(v)?'ok':ok(v)?'mid':'bad';
+const GROUPS=[
+  {k:'g',t:'Creștere',x:'Ritmul în care cresc veniturile companiei.'},
+  {k:'p',t:'Profitabilitate',x:'Măsura în care veniturile se transformă în profit și numerar.'},
+  {k:'h',t:'Sănătate financiară',x:'Capacitatea de a susține datoriile și de a transforma profitul în numerar.'},
+  {k:'v',t:'Evaluare',x:'Nivelul prețului raportat la profit, numerar și creștere.'}
+];
+// Weakest indicator decides the group rating; informative items are ignored
+function groupRating(items){
+  const sc=items.filter(r=>r.s!=='inf');
+  if(!sc.length)return'na';
+  if(sc.some(r=>r.s==='bad'))return'bad';
+  if(sc.some(r=>r.s==='mid'))return'mid';
+  return'ok';
+}
+const uncertainty=t=>t<.65?['Scăzută','ok']:t<=.80?['Medie','mid']:['Ridicată','bad'];
+const impliedQual=g=>g<.10?'realistă':g<=.25?'ambițioasă':g<=.40?'atinsă rar':'excepțională';
+const impliedCls=g=>g<.10?'ok':g<=.25?'mid':'bad';
 
 function renderResults(){
   const d=eff();
   const pr=d.price,sh=d.shares,fcf0=d.fcf0;
   const nd=(isFinite(d.debt)?d.debt:0)-(isFinite(d.cash)?d.cash:0);
 
-  // Indicators
+  // ── Indicators ──
   const ind=[];
-  const add=(n,v,s,t)=>ind.push({n,v,s,t});
-  if(isFinite(d.revg))add('Creștere vânzări',pc(d.revg/100),band(d.revg,v=>v>=10,v=>v>=0),`Bine ≥10%. (${d.ttmLabel})`);
-  if(d.rev>0&&isFinite(d.gp))add('Marjă brută',pc(d.gp/d.rev),'inf',`Ce rămâne după costul produselor. (${d.ttmLabel})`);
-  if(d.rev>0&&isFinite(d.op))add('Marjă operațională',pc(d.op/d.rev),band(d.op/d.rev,v=>v>=.15,v=>v>=.05),`Bine ≥15%. (${d.ttmLabel})`);
-  if(d.rev>0&&isFinite(d.ni))add('Marjă netă',pc(d.ni/d.rev),band(d.ni/d.rev,v=>v>=.10,v=>v>=.03),`Bine ≥10%. (${d.ttmLabel})`);
-  if(isFinite(d.ocf)&&d.ni>0)add('Conversie în numerar',xf(d.ocf/d.ni,2),band(d.ocf/d.ni,v=>v>=.9,v=>v>=.6),`OCF / profit net. Bine ≥0,9. (${d.ttmLabel})`);
+  const add=(g,n,v,s,x,ref,per)=>ind.push({g,n,v,s,x,ref,per});
+  const T=d.ttmLabel,B=d.bsDate;
+  if(isFinite(d.revg))add('g','Creștere vânzări',pc(d.revg/100),band(d.revg,v=>v>=10,v=>v>=0),'Variația veniturilor din ultimele 12 luni față de cele 12 luni anterioare.','≥10% puternic; ≥0% moderat',T);
+  if(d.rev>0&&isFinite(d.gp))add('p','Marjă brută',pc(d.gp/d.rev),'inf','Partea din venituri rămasă după costul direct al produselor.','informativ; diferă între industrii',T);
+  if(d.rev>0&&isFinite(d.op))add('p','Marjă operațională',pc(d.op/d.rev),band(d.op/d.rev,v=>v>=.15,v=>v>=.05),'Profitul din activitatea de bază raportat la venituri.','≥15% puternic; ≥5% moderat',T);
+  if(d.rev>0&&isFinite(d.ni))add('p','Marjă netă',pc(d.ni/d.rev),band(d.ni/d.rev,v=>v>=.10,v=>v>=.03),'Profitul final, după dobânzi și impozite, raportat la venituri.','≥10% puternic; ≥3% moderat',T);
   const fcfAct=isFinite(d.ocf)?d.ocf-(d.capexOk?d.capex:0):NaN;
-  if(isFinite(fcfAct)&&d.rev>0){
-    const note=d.capexOk?'':' (fără CAPEX)';
-    add('Marjă FCF',pc(fcfAct/d.rev),band(fcfAct/d.rev,v=>v>=.10,v=>v>=.03),`Bine ≥10%${note}. (${d.ttmLabel})`);
-  }
-  if(isFinite(fcfAct)&&pr>0&&sh>0)add('Randament FCF',pc(fcfAct/(pr*sh)),band(fcfAct/(pr*sh),v=>v>=.05,v=>v>=.02),`FCF / capitalizare. Bine ≥5%. (${d.ttmLabel})`);
+  if(isFinite(fcfAct)&&d.rev>0)add('p','Marjă FCF',pc(fcfAct/d.rev),band(fcfAct/d.rev,v=>v>=.10,v=>v>=.03),'Numerarul disponibil după investiții, raportat la venituri'+(d.capexOk?'.':' (fără CAPEX).'),'≥10% puternic; ≥3% moderat',T);
+  if(d.equity>0&&isFinite(d.ni))add('p','ROE (rentabilitatea capitalului propriu)',pc(d.ni/d.equity),band(d.ni/d.equity,v=>v>=.15,v=>v>=.08),'Profitul net raportat la capitalul investit de acționari.','≥15% puternic; ≥8% moderat',B);
   const eb=isFinite(d.ebitda)?d.ebitda:d.op;
   if(isFinite(d.cash)||isFinite(d.debt)){
-    if(nd<=0)add('Datorie netă / EBITDA','numerar net','ok',`Are mai mult cash decât datorii. (${d.bsDate})`);
-    else if(isFinite(eb)&&eb>0)add('Datorie netă / EBITDA',xf(nd/eb),band(nd/eb,v=>v<=1,v=>v<=3),`Bine ≤1x, riscant >3x. (${d.bsDate})`);
+    if(nd<=0)add('h','Datorie netă / EBITDA','numerar net','ok','Numerarul depășește datoriile totale.','≤1x puternic; ≤3x moderat',B);
+    else if(isFinite(eb)&&eb>0)add('h','Datorie netă / EBITDA',xf(nd/eb),band(nd/eb,v=>v<=1,v=>v<=3),'Numărul de ani de profit operațional necesari pentru achitarea datoriei nete.','≤1x puternic; ≤3x moderat',B);
   }
+  if(isFinite(d.ocf)&&d.ni>0)add('h','Conversie în numerar',xf(d.ocf/d.ni,2),band(d.ocf/d.ni,v=>v>=.9,v=>v>=.6),'Numerarul operațional generat pentru fiecare dolar de profit net.','≥0,9x puternic; ≥0,6x moderat',T);
   let pe=NaN;
   if(pr>0&&sh>0&&isFinite(d.ni)){
-    if(d.ni<=0)add('P/E','pierdere','bad','Firma nu are profit.');
-    else{pe=pr/(d.ni/sh);add('P/E',xf(pe),band(pe,v=>v<=20,v=>v<=35),`Bine ≤20. (${d.ttmLabel})`)}
+    if(d.ni<=0)add('v','P/E (preț / profit)','pierdere','bad','Compania nu a înregistrat profit în ultimele 12 luni.','≤20x puternic; ≤35x moderat',T);
+    else{pe=pr/(d.ni/sh);add('v','P/E (preț / profit)',xf(pe),band(pe,v=>v<=20,v=>v<=35),'Prețul plătit pentru fiecare dolar de profit anual.','≤20x puternic; ≤35x moderat',T)}
   }
-  if(pr>0&&isFinite(d.feps)&&d.feps>0)add('P/E estimat',xf(pr/d.feps),band(pr/d.feps,v=>v<=18,v=>v<=30),`Bine ≤18. (EPS estimat: ${usd(d.feps)})`);
-  if(isFinite(pe)&&gRate>0)add('PEG',xf(pe/(gRate*100),2),band(pe/(gRate*100),v=>v<=1,v=>v<=2),'P/E / creșterea aleasă. Bine ≤1.');
-  if(d.equity>0&&isFinite(d.ni))add('ROE',pc(d.ni/d.equity),band(d.ni/d.equity,v=>v>=.15,v=>v>=.08),`Bine ≥15%. (${d.bsDate})`);
+  if(pr>0&&isFinite(d.feps)&&d.feps>0)add('v','P/E estimat',xf(pr/d.feps),band(pr/d.feps,v=>v<=18,v=>v<=30),`Prețul raportat la profitul pe acțiune estimat (${usd(d.feps)}).`,'≤18x puternic; ≤30x moderat','estimare 8-K');
+  if(isFinite(pe)&&gRate>0)add('v','PEG',xf(pe/(gRate*100),2),band(pe/(gRate*100),v=>v<=1,v=>v<=2),'P/E raportat la creșterea anuală presupusă.','≤1x puternic; ≤2x moderat','ipoteza selectată');
+  if(isFinite(fcfAct)&&pr>0&&sh>0)add('v','Randament FCF',pc(fcfAct/(pr*sh)),band(fcfAct/(pr*sh),v=>v>=.05,v=>v>=.02),'Free cash flow raportat la capitalizarea bursieră.','≥5% puternic; ≥2% moderat',T);
 
-  $('indT').innerHTML=ind.length?ind.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.v)}</td><td class="st ${r.s}">${SW[r.s]}</td><td class="note">${esc(r.t)}</td></tr>`).join(''):'<tr><td colspan="4" class="note">Nu s-au putut calcula indicatorii.</td></tr>';
-  const sc=ind.filter(r=>r.s!=='inf');
-  const q=sc.length?sc.reduce((a,r)=>a+PTS[r.s],0)/(sc.length*2):NaN;
+  $('grps').innerHTML=GROUPS.map(G=>{
+    const items=ind.filter(r=>r.g===G.k);
+    const r=groupRating(items);
+    const rows=items.length?items.map(i=>`<li><div><span>${esc(i.n)}</span><span class="ex">${esc(i.x)}</span></div><div class="mv"><b>${esc(i.v)}</b><small class="${i.s}">${ST[i.s]}</small></div></li>`).join(''):'<li class="empty">Datele disponibile nu permit calculul indicatorilor.</li>';
+    return`<article class="grp"><div class="grp-h"><div><h3>${G.t}</h3><span class="ex">${G.x}</span></div><span class="tag t-${r}">${ST[r]}</span></div><ul class="mets">${rows}</ul></article>`;
+  }).join('');
+
+  $('indT').innerHTML=ind.length?ind.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.v)}</td><td class="st ${r.s}">${ST[r.s]}</td><td>${esc(r.ref)}</td><td>${esc(r.per)}</td></tr>`).join(''):'<tr><td colspan="5" class="note">Indicatorii nu au putut fi calculați.</td></tr>';
 
   $('secLink').href=`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(d.sym)}&type=8-K`;
 
-  // Data-quality warnings
-  const dw=$('dataWarn');
-  const warns=[];
+  // ── Observations: data quality ──
+  const obs=[];
   if(isFinite(d.cashGrowthQoQ)&&d.cashGrowthQoQ>0.5)
-    warns.push(`Cash-ul a crescut cu ${pc(d.cashGrowthQoQ,0)} față de trimestrul anterior — posibilă tranzacție mare.`);
+    obs.push(`Numerarul a crescut cu ${pc(d.cashGrowthQoQ,0)} față de trimestrul anterior, posibil ca urmare a unei tranzacții semnificative (finanțare, vânzare de active).`);
   if(isFinite(d.sharesChangeQoQ)&&Math.abs(d.sharesChangeQoQ)>0.02)
-    warns.push('Posibilă emisiune de acțiuni sau tranzacție mare – verifică numărul de acțiuni în ultimul 8-K.');
-  if(warns.length){dw.textContent=warns.join(' ');dw.hidden=false}else{dw.hidden=true}
+    obs.push(`Numărul de acțiuni s-a modificat cu ${spc(d.sharesChangeQoQ,1)} față de trimestrul anterior, posibil ca urmare a unei emisiuni sau răscumpărări; numărul de acțiuni poate fi verificat în cel mai recent raport 8-K.`);
+  if(!d.capexOk)obs.push('Cheltuielile de capital (CAPEX) lipsesc din date; free cash flow-ul poate fi supraestimat.');
+  const renderObs=()=>{$('obs').innerHTML=obs.length?obs.map(t=>`<li>${esc(t)}</li>`).join(''):'<li class="ex">Nu au fost identificate observații privind datele sau ipotezele.</li>'};
 
-  const V=$('verdict');
-  const setV=(c,t,why)=>{V.className='verdict v-'+c;$('vVerdict').textContent=t;$('vwhy').innerHTML=why};
-
-  function clear(){
-    ['nVal','nBuy','nUp'].forEach(i=>$(i).textContent='–');
-    ['nValPer','nUpPer'].forEach(i=>$(i).textContent='');
-    $('scale').innerHTML='<div class="rail"></div>';
-    $('prud').textContent='';
-    $('dcfT').innerHTML='';$('sensT').innerHTML='';
-    $('tvbox').innerHTML='';$('flags').innerHTML='';
-    $('revdcf').textContent='';$('dcfN').textContent='';
-    $('pV').textContent='–';$('pN').textContent='';
+  // ── Summary helpers ──
+  $('vDate').textContent=d.priceDate?`Preț la ${d.priceDate}`:'';
+  const setV=(cls,title,why)=>{
+    $('sum').className='sum s-'+cls;
+    $('vVerdict').className='vh '+cls;
+    $('vVerdict').textContent=title;
+    $('vWhy').textContent=why;
+  };
+  function unavailable(title,why){
+    setV('na',title,why);
+    $('sumBody').hidden=true;$('scenSec').hidden=true;
+    $('dcfT').innerHTML='';$('sensT').innerHTML='';$('tvbox').innerHTML='';
+    $('dcfN').textContent='Calculul nu este disponibil.';
+    $('pill').hidden=true;document.body.classList.remove('has-pill');
+    renderObs();
   }
 
   if(!isFinite(pr)||!isFinite(sh)||!isFinite(fcf0)||!isFinite(gRate)||!isFinite(wacc)){
-    clear();
     const miss=[];
     if(!isFinite(pr))miss.push('prețul');
-    if(!isFinite(sh))miss.push('nr. acțiuni');
-    if(!isFinite(fcf0))miss.push('FCF');
-    setV('E','Date incomplete',`Lipsesc: ${miss.join(', ')}. Ajustează manual în „Ajustare manuală" de mai jos.`);
+    if(!isFinite(sh))miss.push('numărul de acțiuni');
+    if(!isFinite(fcf0))miss.push('free cash flow-ul');
+    unavailable('Date incomplete',`Lipsesc: ${miss.join(', ')}. Valorile pot fi completate în secțiunea „Ajustare manuală” din detalii.`);
     return;
   }
-  if(GT_FIXED>=wacc){clear();setV('E','Ipoteze imposibile','Creșterea pe termen lung (2,5%) trebuie să fie mai mică decât WACC.');return}
-  if(fcf0<=0){clear();setV('E','DCF nu se aplică',`FCF negativ sau zero (${mil(fcf0)} mil. $). Verifică indicatorii sau ajustează FCF manual.`);return}
+  if(GT_FIXED>=wacc){unavailable('Ipoteze incompatibile','Creșterea pe termen lung (2,5%) trebuie să fie inferioară ratei de actualizare.');return}
+  if(fcf0<=0){unavailable('Evaluare DCF inaplicabilă',`Free cash flow-ul de pornire este negativ sau zero (${mil(fcf0)} mil. $); metoda nu produce un rezultat relevant. Valoarea poate fi ajustată în detalii.`);return}
 
+  $('sumBody').hidden=false;$('scenSec').hidden=false;
+
+  // ── Model ──
   const p={fcf0,g:gRate,wacc,gt:GT_FIXED,nd,shares:sh};
   const m=model(p);
-  const pp={...p,wacc:wacc+.01,gt:Math.min(GT_FIXED,.025),g:gRate>0?gRate*.7:gRate};
-  const mp=model(pp);
-  const buy=m.ps*(1-MOS_FIXED),up=m.ps/pr-1;
+  const buy=m.ps*(1-MOS_FIXED);
+  const prem=pr/m.ps-1;
 
-  $('nVal').textContent=usd(m.ps);
-  $('nBuy').textContent=usd(buy);
-  $('nUp').textContent=(up>0?'+':'')+pc(up,0);
-  $('nValPer').textContent=d.ttmLabel?`pe baza ${d.ttmLabel}`:'';
-  $('nUpPer').textContent=d.priceDate?`față de ${usd(pr)} din ${d.priceDate}`:`față de ${usd(pr)}`;
-  $('pV').textContent=usd(m.ps);
-  $('pN').textContent=`Sub ${usd(buy)}`;
-  $('prud').textContent=`Scenariu prudent (WACC +1 punct, creștere ×70%): ${usd(mp.ps)} / acțiune.`;
+  // ── 1. Summary card ──
+  if(pr<=buy)setV('ok','Subevaluată',`Prețul curent se află sub pragul de cumpărare, cu o marjă de siguranță de cel puțin ${pc(MOS_FIXED,0)} față de valoarea justă estimată.`);
+  else if(pr<=m.ps)setV('mid','Aproape de valoarea justă',`Prețul curent se află sub valoarea justă estimată, dar peste pragul de cumpărare; marja de siguranță este sub ${pc(MOS_FIXED,0)}.`);
+  else setV('bad','Supraevaluată','Prețul curent depășește valoarea justă estimată.');
 
-  // Scale
-  const pts=[pr,m.ps,buy,mp.ps].filter(v=>isFinite(v)&&v>0);
-  if(pts.length){
-    const lo=0,hi=Math.max(...pts)*1.1,pos=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
-    $('scale').innerHTML=
-      `<div class="rail"></div>`+
-      `<div class="zone" style="left:${pos(0)}%;width:${Math.max(0,pos(buy))}%"></div>`+
-      `<div class="mk up" style="left:${pos(mp.ps)}%"><i>Prudent</i></div>`+
-      `<div class="mk dn" style="left:${pos(m.ps)}%"><i>Valoare</i></div>`+
-      `<div class="mk price up" style="left:${pos(pr)}%"><i style="top:-22px;font-weight:600">Preț ${esc(usd(pr))}</i></div>`+
-      `<div class="mk dn" style="left:${pos(buy)}%"><i>Cumpără sub</i></div>`;
-  }
+  $('kFv').textContent=usd(m.ps);
+  $('kPr').innerHTML=`${esc(usd(pr))} <small>(${esc(spc(prem,0))})</small>`;
+  $('kPrEx').textContent='Diferența procentuală față de valoarea justă estimată: plus indică o primă, minus un discount.';
+  $('kBuy').textContent=usd(buy);
+  const [uT,uC]=uncertainty(m.tvShare);
+  $('kUnc').innerHTML=`<span class="${uC}">${uT}</span>`;
+  $('kUncEx').textContent=`${pc(m.tvShare,0)} din valoarea estimată provine din perioada de după anul 5 (valoarea terminală).`;
 
-  // Flags
-  const fl=[];
-  if(gRate>.20)fl.push(`O creștere de ${pc(gRate,0)} pe an timp de 5 ani o ating puține firme.`);
-  if(wacc<.08)fl.push('Un WACC sub 8% e mic pentru o acțiune individuală — umflă valoarea.');
-  if(m.tvShare>.75)fl.push(`${pc(m.tvShare,0)} din valoare vine din anii de după anul 5 — rezultatul e sensibil la ipoteze.`);
-  if(!d.capexOk)fl.push('CAPEX lipsit din date — FCF-ul e supraestimat.');
-  $('tvbox').innerHTML=`<p style="margin:0">Ponderea valorii terminale (după anul 5): <b>${pc(m.tvShare,0)}</b></p><div class="meter"><div style="width:${Math.min(100,m.tvShare*100)}%"></div></div><p class="note">Sub ~75% e mai robust.</p>`;
-  $('flags').innerHTML=fl.length?'<h3 style="margin-top:12px">Ipoteze de verificat</h3><ul style="margin-top:6px">'+fl.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'<p class="ok st" style="margin-top:8px">Ipotezele par rezonabile.</p>';
-
-  // Reverse DCF
   const r=solveG(p,pr);
-  $('revdcf').textContent=r.g!==undefined?
-    `La ${usd(pr)} și cu ipotezele alese, piața presupune că FCF crește cu ~${pc(r.g)} pe an în primii 5 ani. Tu ai presupus ${pc(gRate)}. Dacă crezi că firma va crește mai repede decât piața presupune, acțiunea pare ieftină.`:
-    r.low?'Chiar și cu o scădere puternică a FCF, valoarea rămâne peste preț.':
-    'Nici cu o creștere de 150% pe an valoarea nu ajunge la preț.';
+  if(r.g!==undefined){
+    $('impl').innerHTML=`Prețul actual implică o creștere anuală a free cash flow de ~${esc(pc(r.g,0))} pe 5 ani: <span class="tag t-${impliedCls(r.g)}">${impliedQual(r.g)}</span>`;
+  }else if(r.low){
+    $('impl').textContent='Prețul actual rămâne sub valoarea justă chiar și în ipoteza unei scăderi anuale a free cash flow de 50% pe 5 ani.';
+  }else{
+    $('impl').innerHTML='Prețul actual implică o creștere anuală a free cash flow de peste 150% pe 5 ani: <span class="tag t-bad">excepțională</span>';
+  }
+  $('implEx').textContent=`Rata de creștere pentru care valoarea justă egalează prețul curent, la WACC de ${pc(wacc,0)} (reverse DCF). Ipoteza selectată: ${pc(gRate,0)}. Calificativ: sub 10% realistă; 10–25% ambițioasă; 25–40% atinsă rar; peste 40% excepțională.`;
 
-  // Verdict
-  const why=[];
-  why.push(pr<=buy?`Prețul (${usd(pr)}) e sub „cumpără sub" (${usd(buy)}).`:pr<=m.ps?`Prețul e sub valoare, dar fără marja de siguranță de ${pc(MOS_FIXED,0)}.`:`Prețul (${usd(pr)}) e peste valoarea calculată (${usd(m.ps)}).`);
-  why.push(pr<=mp.ps?'Rămâne sub valoare și în scenariul prudent.':`Scenariul prudent dă ${usd(mp.ps)}${pr>mp.ps?', sub preț':''}.`);
-  if(isFinite(q))why.push(`Scor indicatori: ${Math.round(q*100)}% (${sc.filter(r=>r.s==='ok').length} bine, ${sc.filter(r=>r.s==='mid').length} atenție, ${sc.filter(r=>r.s==='bad').length} slab).`);
-  if(fl.length)why.push(`${fl.length} ipoteze de verificat, vezi detalii.`);
-  const Q=isFinite(q)?q:.5;
-  let c,t;
-  if(pr<=buy&&pr<=mp.ps&&Q>=.6&&fl.length<=1){c='A';t='Candidat de cumpărare'}
-  else if(pr<=buy&&Q>=.4){c='B';t='Promițător, dar depinde de ipoteze'}
-  else if(pr<=m.ps||Q>=.6){c='C';t='De urmărit'}
-  else{c='D';t='Nu trece criteriile'}
-  setV(c,t,'<ul>'+why.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>');
+  $('pV').textContent=`Valoare justă ${usd(m.ps)}`;
+  $('pN').textContent=$('vVerdict').textContent;
+  $('pill').hidden=false;document.body.classList.add('has-pill');
 
-  // DCF table
-  $('dcfT').innerHTML=`<thead><tr><th></th>${[1,2,3,4,5].map(y=>`<th>Anul ${y}</th>`).join('')}<th>După an. 5</th></tr></thead><tbody>`+
-    `<tr><td>FCF (mil. $)</td>${m.flows.map(v=>`<td>${mil(v)}</td>`).join('')}<td>${mil(m.f6)}</td></tr>`+
-    `<tr><td>Factor actualizare</td>${m.disc.map(v=>`<td>${nf(3).format(v)}</td>`).join('')}<td>${nf(3).format(m.disc[4])}</td></tr>`+
-    `<tr><td>Valoare azi</td>${m.pv.map(v=>`<td>${mil(v)}</td>`).join('')}<td>${mil(m.tvpv)}</td></tr></tbody>`;
-  $('dcfN').textContent=`Valoarea firmei: ${mil(m.ev)} mil. ${nd<=0?'+ numerar net '+mil(-nd):'− datorie netă '+mil(nd)} = ${mil(m.eq)} mil. pentru acționari ÷ ${nf(2).format(sh)} mil. acțiuni (${d.sharesSource}) = ${usd(m.ps)}. Valoarea terminală = ${mil(m.f6)} ÷ (${pc(wacc)} − ${pc(GT_FIXED)}) = ${mil(m.tv)}, adusă la azi.`;
+  // ── 3. Scenarios ──
+  const scen=[
+    {n:'Pesimist',g:gRate*0.6},
+    {n:'De bază',g:gRate,base:true},
+    {n:'Optimist',g:gRate*1.4}
+  ].map(s=>({...s,ps:model({...p,g:s.g}).ps}));
+  const hi=Math.max(pr,...scen.map(s=>s.ps))*1.1;
+  const pos=v=>Math.max(0,Math.min(100,v/hi*100));
+  $('scen').innerHTML=scen.map(s=>{
+    const diff=s.ps/pr-1;
+    const cls=pr<=s.ps*(1-MOS_FIXED)?'ok':pr<=s.ps?'mid':'bad';
+    return`<div class="sc"><div class="sc-h"><div><b>${s.n}</b><span class="ex">Creștere FCF ${esc(pc(s.g,1))} pe an${s.base?' (ipoteza selectată)':''}</span></div>`+
+      `<div class="sc-v"><b>${esc(usd(s.ps))}</b><span class="ex ${cls}">${esc(spc(diff,0))} față de preț</span></div></div>`+
+      `<div class="bar" role="img" aria-label="${esc(s.n)}: ${esc(usd(s.ps))}, preț ${esc(usd(pr))}"><div class="fill${s.base?' base':''}" style="width:${pos(s.ps)}%"></div><div class="pm" style="left:${pos(pr)}%"></div></div></div>`;
+  }).join('');
+  $('scenLeg').textContent=`Linia verticală marchează prețul curent (${usd(pr)}).`;
 
-  // Sensitivity
+  // ── 4. Observations: assumptions ──
+  if(gRate>.20)obs.push(`O creștere anuală de ${pc(gRate,0)} pe 5 ani este atinsă de puține companii.`);
+  if(wacc<.08)obs.push('O rată de actualizare sub 8% este redusă pentru o acțiune individuală și majorează valoarea estimată.');
+  if(m.tvShare>.80)obs.push('Peste 80% din valoarea estimată provine din perioada de după anul 5; estimarea este sensibilă la ipoteze.');
+  renderObs();
+
+  // ── Details ──
+  $('tvbox').innerHTML=`<p style="margin:0">Pondere: <b class="${uC}">${pc(m.tvShare,0)}</b> (incertitudine ${uT.toLowerCase()})</p><div class="meter"><div style="width:${Math.min(100,m.tvShare*100)}%"></div></div>`;
+
+  $('dcfT').innerHTML=`<thead><tr><th></th>${[1,2,3,4,5].map(y=>`<th>Anul ${y}</th>`).join('')}<th>După anul 5</th></tr></thead><tbody>`+
+    `<tr><td>FCF</td>${m.flows.map(v=>`<td>${mil(v)}</td>`).join('')}<td>${mil(m.f6)}</td></tr>`+
+    `<tr><td>Factor de actualizare</td>${m.disc.map(v=>`<td>${nf(3).format(v)}</td>`).join('')}<td>${nf(3).format(m.disc[4])}</td></tr>`+
+    `<tr><td>Valoare prezentă</td>${m.pv.map(v=>`<td>${mil(v)}</td>`).join('')}<td>${mil(m.tvpv)}</td></tr></tbody>`;
+  $('dcfN').textContent=`Valoarea firmei: ${mil(m.ev)} mil. $ ${nd<=0?'+ numerar net '+mil(-nd):'− datorie netă '+mil(nd)} mil. $ = ${mil(m.eq)} mil. $ pentru acționari ÷ ${nf(2).format(sh)} mil. acțiuni (${d.sharesSource}) = ${usd(m.ps)} pe acțiune. Valoarea terminală = ${mil(m.f6)} ÷ (${pc(wacc)} − ${pc(GT_FIXED)}) = ${mil(m.tv)} mil. $, actualizată la prezent.`;
+
   const ws=[-2,-1,0,1,2].map(k=>wacc+k*.01).filter(v=>v>0);
   const gts=[-1,-.5,0,.5,1].map(k=>GT_FIXED+k*.01);
   $('sensT').innerHTML=`<thead><tr><th>TL \\ WACC</th>${ws.map(v=>`<th>${pc(v)}</th>`).join('')}</tr></thead><tbody>`+
@@ -628,27 +732,23 @@ function buildOverrides(){
   if(!parsed)return;
   const d=parsed;
   const fields=[
-    {id:'price',   label:'Preț ($)',              hint:d.priceDate,  val:d.price,   dec:2},
-    {id:'shares',  label:'Acțiuni (mil.)',         hint:'din Overview', val:d.shares, dec:2},
-    {id:'rev',     label:'Vânzări TTM (mil. $)',   hint:d.ttmLabel,   val:d.rev,    dec:0},
-    {id:'revg',    label:'Creștere vânzări (%)',   hint:d.ttmLabel,   val:d.revg,   dec:1},
-    {id:'gp',      label:'Profit brut (mil. $)',   hint:d.ttmLabel,   val:d.gp,     dec:0},
-    {id:'op',      label:'Profit oper. (mil. $)',  hint:d.ttmLabel,   val:d.op,     dec:0},
-    {id:'ni',      label:'Profit net (mil. $)',    hint:d.ttmLabel,   val:d.ni,     dec:0},
-    {id:'ebitda',  label:'EBITDA (mil. $)',        hint:d.ttmLabel,   val:d.ebitda, dec:0},
-    {id:'ocf',     label:'Cash oper. (mil. $)',    hint:d.ttmLabel,   val:d.ocf,    dec:0},
-    {id:'capex',   label:'CAPEX (mil. $)',         hint:d.ttmLabel,   val:d.capex,  dec:0},
-    {id:'fcf0',    label:'FCF pornire (mil. $)',   hint:`implicit: ${isFinite(d.fcfCalc)?nf(0).format(d.fcfCalc):'–'}`, val:d.fcfCalc, dec:0},
-    {id:'feps',    label:'EPS estimat ($)',        hint:'din Forward P/E', val:d.feps, dec:2},
-    {id:'cash',    label:'Cash (mil. $)',           hint:d.bsDate,     val:d.cash,   dec:0},
-    {id:'debt',    label:'Datorii totale (mil. $)',hint:d.bsDate,     val:d.debt,   dec:0},
-    {id:'equity',  label:'Capital propriu (mil. $)',hint:d.bsDate,    val:d.equity, dec:0},
+    {id:'price',   label:'Preț ($)',                  hint:d.priceDate, val:d.price,   dec:2},
+    {id:'shares',  label:'Acțiuni (mil.)',            hint:d.bsDate,    val:d.shares,  dec:2},
+    {id:'rev',     label:'Venituri (mil. $)',         hint:d.ttmLabel,  val:d.rev,     dec:0},
+    {id:'revg',    label:'Creștere venituri (%)',     hint:d.ttmLabel,  val:d.revg,    dec:1},
+    {id:'gp',      label:'Profit brut (mil. $)',      hint:d.ttmLabel,  val:d.gp,      dec:0},
+    {id:'op',      label:'Profit operațional (mil. $)',hint:d.ttmLabel, val:d.op,      dec:0},
+    {id:'ni',      label:'Profit net (mil. $)',       hint:d.ttmLabel,  val:d.ni,      dec:0},
+    {id:'ebitda',  label:'EBITDA (mil. $)',           hint:d.ttmLabel,  val:d.ebitda,  dec:0},
+    {id:'ocf',     label:'Numerar operațional (mil. $)',hint:d.ttmLabel,val:d.ocf,     dec:0},
+    {id:'capex',   label:'CAPEX (mil. $)',            hint:d.ttmLabel,  val:d.capex,   dec:0},
+    {id:'fcf0',    label:'FCF de pornire (mil. $)',   hint:`implicit: ${isFinite(d.fcfCalc)?nf(0).format(d.fcfCalc):'–'}`, val:d.fcfCalc, dec:0},
+    {id:'feps',    label:'EPS estimat ($)',           hint:'din comunicatul 8-K', val:d.feps, dec:2},
+    {id:'cash',    label:'Numerar (mil. $)',          hint:d.bsDate,    val:d.cash,    dec:0},
+    {id:'debt',    label:'Datorii totale (mil. $)',   hint:d.bsDate,    val:d.debt,    dec:0},
+    {id:'equity',  label:'Capital propriu (mil. $)',  hint:d.bsDate,    val:d.equity,  dec:0},
   ];
-  $('ovGrid').innerHTML=fields.map(f=>`<label class="ov-label"><span>${esc(f.label)}</span><small>${esc(f.hint||'')}</small><input data-ov="${esc(f.id)}" inputmode="decimal" value="${isFinite(f.val)?f.val.toFixed(f.dec):''}"></label>`).join('');
-  $('ovGrid').addEventListener('input',e=>{
-    const k=e.target.dataset.ov;
-    if(k){manuals[k]=e.target.value;renderResults()}
-  });
+  $('ovGrid').innerHTML=fields.map(f=>`<label class="ov-label"><span>${esc(f.label)}</span><span class="ex">${esc(f.hint||'')}</span><input data-ov="${esc(f.id)}" inputmode="decimal" value="${isFinite(f.val)?f.val.toFixed(f.dec):''}"></label>`).join('');
 }
 
 // ── Fetch & analyze ──
@@ -657,6 +757,7 @@ async function analyze(){
   if(!sym){$('ticker').focus();return}
   $('analyze').disabled=true;
   $('R').hidden=true;
+  $('pill').hidden=true;document.body.classList.remove('has-pill');
   $('errBox').hidden=true;
   $('loading').hidden=false;
   manuals={};parsed=null;guidance={feps:'',fcf0:'',shares:''};
@@ -664,25 +765,25 @@ async function analyze(){
 
   function showErr(ro,orig){
     $('errMsg').innerHTML=`<b>Eroare:</b> ${esc(ro)}`;
-    $('errOrig').textContent=orig?`Alpha Vantage: „${orig}"`:'';
+    $('errOrig').textContent=orig?`Mesaj Alpha Vantage: „${orig}”`:'';
     $('errBox').hidden=false;
   }
 
   try{
     let raw=loadCache(sym);
     if(raw){
-      $('loadMsg').textContent='Date din cache (mai puțin de 24 ore)…';
+      $('loadMsg').textContent='Date din memoria locală (mai recente de 24 de ore)…';
     }else{
       const funcs=['GLOBAL_QUOTE','INCOME_STATEMENT','CASH_FLOW','BALANCE_SHEET'];
       raw={};
       for(let i=0;i<funcs.length;i++){
         if(i>0)await sleep(1500);
-        $('loadMsg').textContent=`Se aduc datele (${i+1}/5)…`;
+        $('loadMsg').textContent=`Preluare date (${i+1}/${funcs.length})…`;
         try{
           raw[funcs[i]]=await fetchAV(funcs[i],sym);
         }catch(e){
           if(e.code==='THROTTLE'){
-            $('loadMsg').textContent=`Limită de viteză — aștept 3 secunde… (${i+1}/5)`;
+            $('loadMsg').textContent=`Limită de frecvență atinsă; reîncercare în 3 secunde (${i+1}/${funcs.length})…`;
             await sleep(3000);
             raw[funcs[i]]=await fetchAV(funcs[i],sym); // rethrows if fails again
           }else{
@@ -697,11 +798,10 @@ async function analyze(){
           }
         }
       }
-      // Don't save to cache — only save on success (after the loop)
       saveCache(sym,raw);
     }
     parsed=parseData(raw,sym);
-    $('vTicker').textContent=`${esc(parsed.name)} (${esc(parsed.sym)})`;
+    $('vTicker').textContent=parsed.sym;
     buildOverrides();
     renderResults();
     $('loading').hidden=true;
@@ -710,17 +810,17 @@ async function analyze(){
     $('loading').hidden=true;
     const code=err.code,orig=err.message||'';
     if(code==='THROTTLE')
-      showErr('Prea multe cereri în scurt timp. Am încercat de două ori. Încearcă din nou peste un minut.',orig);
+      showErr('Numărul de cereri pe minut a fost depășit, inclusiv după reîncercare. Analiza poate fi reluată după un minut.',orig);
     else if(code==='DAYLIMIT')
-      showErr('Ai atins limita zilnică de 25 de cereri gratuite. Încearcă mâine sau folosește altă cheie.',orig);
+      showErr('Limita zilnică de 25 de cereri gratuite a fost atinsă. Analiza poate fi reluată mâine sau cu o altă cheie API.',orig);
     else if(code==='PREMIUM')
-      showErr('Cheia ta gratuită nu are acces la acest endpoint. Datele fundamentale (bilanț, cash flow) necesită un plan premium Alpha Vantage.',orig);
+      showErr('Cheia API gratuită nu are acces la acest serviciu; datele solicitate necesită un plan premium Alpha Vantage.',orig);
     else if(code==='NOTFOUND_TICKER')
-      showErr(`Nu am găsit simbolul „${orig}". Verifică pe Google «${orig} stock».`,'');
+      showErr(`Simbolul „${orig}” nu a fost găsit. Se recomandă verificarea simbolului bursier.`,'');
     else if(code==='NOTFOUND')
-      showErr(`Simbolul „${sym}" nu a fost găsit. Verifică dacă ai scris corect (ex: AAPL, TSLA, IBM).`,orig);
+      showErr(`Simbolul „${sym}” nu a fost găsit (exemple valide: AAPL, TSLA, IBM).`,orig);
     else if(code==='HTTP')
-      showErr(`Eroare de rețea (HTTP ${err.status}). Verifică conexiunea la internet.`,'');
+      showErr(`Eroare de rețea (HTTP ${err.status}). Conexiunea la internet sau serviciul Alpha Vantage nu este disponibil.`,'');
     else
       showErr(orig||'Eroare necunoscută.','');
   }finally{
@@ -741,23 +841,25 @@ $('keyChange').addEventListener('click',()=>{
   lsDel('merita-apikey');apiKey=null;
   $('A').hidden=true;$('S').hidden=false;$('keyIn').value='';
   $('R').hidden=true;$('errBox').hidden=true;$('loading').hidden=true;
+  $('pill').hidden=true;document.body.classList.remove('has-pill');
 });
 
-document.querySelectorAll('#waccBtns .btn-opt').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('#waccBtns .btn-opt').forEach(x=>x.classList.remove('sel'));
-    b.classList.add('sel');wacc=parseFloat(b.dataset.v);
-    if(parsed)renderResults();
+function bindOpts(id,set){
+  document.querySelectorAll(`#${id} .btn-opt`).forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll(`#${id} .btn-opt`).forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');set(parseFloat(b.dataset.v));
+      if(parsed)renderResults();
+    });
   });
-});
-document.querySelectorAll('#growthBtns .btn-opt').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('#growthBtns .btn-opt').forEach(x=>x.classList.remove('sel'));
-    b.classList.add('sel');gRate=parseFloat(b.dataset.v);
-    if(parsed)renderResults();
-  });
-});
+}
+bindOpts('waccBtns',v=>{wacc=v});
+bindOpts('growthBtns',v=>{gRate=v});
 
+$('ovGrid').addEventListener('input',e=>{
+  const k=e.target.dataset.ov;
+  if(k&&parsed){manuals[k]=e.target.value;renderResults()}
+});
 $('gEps').addEventListener('input',e=>{guidance.feps=e.target.value;if(parsed)renderResults()});
 $('gFcf').addEventListener('input',e=>{guidance.fcf0=e.target.value;if(parsed)renderResults()});
 $('gShares').addEventListener('input',e=>{guidance.shares=e.target.value;if(parsed)renderResults()});
